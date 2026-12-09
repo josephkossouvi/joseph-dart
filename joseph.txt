@@ -55,7 +55,7 @@ void main(List<String> arguments) {
     print('${et.matricule} - ${et.prenom} ${et.nom} : ${et.note}');
   }
 
-  const etudiant4_value = {
+  const etudiantValue = {
     'matricule': 303,
     'prenom': 'Fatou',
     'nom': 'Sow',
@@ -69,11 +69,20 @@ void main(List<String> arguments) {
     'note': 14.5,
   });
 
-  // Ou encore, créer un nouvel étudiant en destructurant
-  Etudiant etudiant5 = Etudiant.fromMap({
-    ...etudiant4_value,
+  // Affichage de l'étudiant créé à partir de la Map
+  print('Nouvel étudiant créé à partir de la Map :');
+  print(etudiant4);
+
+  // Modifier les informations de l'étudiant créé à partir de la Map
+  etudiant4 = Etudiant.fromMap({
+    ...etudiantValue,
     'note': 16.0,
     'prenom': 'Aissatou',
     'nom': 'Diagne',
+    'matricule': 304,
   });
+
+  print(etudiant4);
+
+
 }
