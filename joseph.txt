@@ -1,0 +1,68 @@
+import 'package:app1/app1.dart' as app1;
+import 'package:app1/model/etudiant.dart';
+
+interface Etudiants {
+  int matricule;
+  String prenom;
+  String nom;
+  double note;
+}
+
+void main(List<String> arguments) {
+  print('Hello world: ${app1.calculate()}!');
+
+  Etudiant e = Etudiant(
+    matricule: 300,
+    prenom: 'Ibrahima',
+    nom: 'Gueye',
+    note: 18.5,
+  );
+
+  // Affichage de l'étudiant(Utilisant la methode toString() de la classe Etudiant)
+  print(e);
+
+  // Affichage des informations de l'étudiant
+  print('Informations de l\'étudiant');
+  print('Matricule : ${e.matricule}');
+  print('Prénom    : ${e.prenom}');
+  print('Nom       : ${e.nom}');
+  print('Note      : ${e.note}');
+  print('Nom complet : ${e.prenom} ${e.nom.toUpperCase()}');
+
+  // Détermination si l'étudiant a la moyenne ou pas
+  if (e.note >= 10) {
+    print('${e.prenom} a la moyenne');
+  } else {
+    print('${e.prenom} n\'a pas la moyenne');
+  }
+
+  // Affectation et affichage de la nouvelle note de l'étudiant
+  e.note = 19;
+  print('Nouvelle note : ${e.note}');
+
+  // Déclaration d'une Map représentant un étudiant
+  Map<String, dynamic> etudiant = {
+    'matricule': 110,
+    'prenom': "JOseph",
+    'nom': "KOSSOUVI",
+    'note': 15.5,
+  };
+
+  print(etudiant['nom']);
+
+  // Création d'une liste d'étudiants
+  List<Etudiant> etudiants = [
+    e,
+    Etudiant(matricule: 301, prenom: 'Awa', nom: 'Diop', note: 12),
+    Etudiant(matricule: 302, prenom: 'Moussa', nom: 'Fall', note: 8.5),
+  ];
+
+  print('Liste des étudiants');
+  for (var et in etudiants) {
+    print('${et.matricule} - ${et.prenom} ${et.nom} : ${et.note}');
+  }
+
+  // Test de l'interface Etudiants et du typedef EtudiantList
+  interface Etudiants = Map<String, {nom: String, prenom: String, note: double, matricule: int}>;
+  typedef EtudiantList = List<Etudiants>;
+}
