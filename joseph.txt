@@ -1,13 +1,6 @@
 import 'package:app1/app1.dart' as app1;
 import 'package:app1/model/etudiant.dart';
 
-interface Etudiants {
-  int matricule;
-  String prenom;
-  String nom;
-  double note;
-}
-
 void main(List<String> arguments) {
   print('Hello world: ${app1.calculate()}!');
 
@@ -62,7 +55,25 @@ void main(List<String> arguments) {
     print('${et.matricule} - ${et.prenom} ${et.nom} : ${et.note}');
   }
 
-  // Test de l'interface Etudiants et du typedef EtudiantList
-  interface Etudiants = Map<String, {nom: String, prenom: String, note: double, matricule: int}>;
-  typedef EtudiantList = List<Etudiants>;
+  const etudiant4_value = {
+    'matricule': 303,
+    'prenom': 'Fatou',
+    'nom': 'Sow',
+    'note': 14.5,
+  };
+
+  Etudiant etudiant4 = Etudiant.fromMap({
+    'matricule': 303,
+    'prenom': 'Fatou',
+    'nom': 'Sow',
+    'note': 14.5,
+  });
+
+  // Ou encore, créer un nouvel étudiant en destructurant
+  Etudiant etudiant5 = Etudiant.fromMap({
+    ...etudiant4_value,
+    'note': 16.0,
+    'prenom': 'Aissatou',
+    'nom': 'Diagne',
+  });
 }
